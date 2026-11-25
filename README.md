@@ -1,8 +1,8 @@
 - 👋 Hi, I’m @DogBiteXD
 - 👀 I’m interested in faster learn JS
-- 🌱 I’m currently learning JS - HTML - CSS
+- 🌱 I’m currently learning React and others
 - 📫 How to reach me nothing
-- ⚡ Fun fact: I'm semi-jun in JS
+- ⚡ Fun fact: I'm rn learning how to use linux
 
 <!---
 DogBiteXD/DogBiteXD is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
