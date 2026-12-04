@@ -1,0 +1,210 @@
+:root {
+  /* Значения по умолчанию — если открыть вне Telegram, цвета всё равно будут нормальными */
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --secondary-bg: var(--tg-theme-secondary-bg-color, #f1f1f4);
+  --text: var(--tg-theme-text-color, #000000);
+  --hint: var(--tg-theme-hint-color, #8e8e93);
+  --link: var(--tg-theme-link-color, #2481cc);
+  --button: var(--tg-theme-button-color, #2481cc);
+  --button-text: var(--tg-theme-button-text-color, #ffffff);
+  --destructive: var(--tg-theme-destructive-text-color, #e53935);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--secondary-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Шапка ---------- */
+.header {
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--hint);
+  font-size: 14px;
+}
+
+/* ---------- Поле ввода ---------- */
+.composer {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.composer__input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+.composer__input::placeholder {
+  color: var(--hint);
+}
+
+.composer__btn {
+  flex: 0 0 48px;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.composer__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Фильтры ---------- */
+.filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filters__btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--hint);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.filters__btn.is-active {
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Список ---------- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.list:empty {
+  display: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--secondary-bg);
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task__check {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--hint);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--button-text);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.task.is-done .task__check {
+  background: var(--button);
+  border-color: var(--button);
+}
+
+.task__text {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.task.is-done .task__text {
+  color: var(--hint);
+  text-decoration: line-through;
+}
+
+.task__del {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: var(--hint);
+  font-size: 18px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.task__del:active {
+  color: var(--destructive);
+}
+
+/* ---------- Пусто / низ ---------- */
+.empty {
+  margin: 32px 0;
+  text-align: center;
+  color: var(--hint);
+}
+
+.footer {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.footer__btn {
+  border: none;
+  background: transparent;
+  color: var(--destructive);
+  font: inherit;
+  font-size: 14px;
+  padding: 8px;
+  cursor: pointer;
+}

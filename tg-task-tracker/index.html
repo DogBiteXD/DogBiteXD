@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Мои задачи</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">Мои задачи</h1>
+      <p class="subtitle" id="subtitle">Загрузка…</p>
+    </header>
+
+    <form class="composer" id="composer">
+      <input
+        class="composer__input"
+        id="input"
+        type="text"
+        placeholder="Что нужно сделать?"
+        autocomplete="off"
+        maxlength="120"
+      />
+      <button class="composer__btn" id="add" type="submit" aria-label="Добавить задачу">+</button>
+    </form>
+
+    <nav class="filters" id="filters">
+      <button class="filters__btn is-active" data-filter="all" type="button">Все</button>
+      <button class="filters__btn" data-filter="active" type="button">Активные</button>
+      <button class="filters__btn" data-filter="done" type="button">Готовые</button>
+    </nav>
+
+    <ul class="list" id="list"></ul>
+
+    <p class="empty" id="empty" hidden>Пока пусто. Добавь первую задачу ↑</p>
+
+    <footer class="footer" id="footer" hidden>
+      <button class="footer__btn" id="clear" type="button">Удалить выполненные</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
